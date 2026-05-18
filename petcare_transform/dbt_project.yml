@@ -1,0 +1,22 @@
+name: 'petcare_transform'
+version: '1.0.0'
+
+profile: 'petcare_transform'
+
+model-paths: ["models"]
+analysis-paths: ["analyses"]
+test-paths: ["tests"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+snapshot-paths: ["snapshots"]
+
+clean-targets:
+  - "target"
+  - "dbt_packages"
+
+models:
+  petcare_transform:
+    staging:
+      +materialized: view
+    marts:
+      +materialized: table

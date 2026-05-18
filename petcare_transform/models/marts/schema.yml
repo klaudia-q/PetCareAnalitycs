@@ -1,0 +1,57 @@
+version: 2
+
+models:
+  - name: fct_orders
+    description: "Tabela faktów zamówień - zamówienia wzbogacone o dane płatności"
+    columns:
+      - name: order_id
+        description: "Unikalny identyfikator zamówienia"
+        data_tests:
+          - unique
+          - not_null
+      - name: user_id
+        description: "Klucz obcy do dim_users"
+        data_tests:
+          - not_null
+      - name: order_status
+        description: "Status zamówienia"
+        data_tests:
+          - not_null
+      - name: is_paid
+        description: "Czy zamówienie ma zrealizowaną płatność"
+        data_tests:
+          - not_null
+      - name: price_discrepancy
+        description: "Różnica między ceną zamówienia a płatnością - wykrywa anomalie"
+
+  - name: dim_users
+    description: "Wymiar klientów - dane osobowe wzbogacone o statystyki zamówień i segmentację"
+    columns:
+      - name: user_id
+        description: "Unikalny identyfikator klienta"
+        data_tests:
+          - unique
+          - not_null
+      - name: customer_segment
+        description: "Segment klienta na podstawie wydatków: no_orders, low, medium, high"
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['no_orders', 'low', 'medium', 'high']
+
+  - name: dim_services
+    description: "Wymiar usług - katalog wzbogacony o statystyki popularności i przychodu"
+    columns:
+      - name: service_id
+        description: "Unikalny identyfikator usługi"
+        data_tests:
+          - unique
+          - not_null
+      - name: times_ordered
+        description: "Liczba zamówień tej usługi"
+        data_tests:
+          - not_null
+      - name: total_revenue
+        description: "Łączny przychód z usługi"
+        data_tests:
+          - not_null

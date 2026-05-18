@@ -1,0 +1,14 @@
+version: 2
+
+sources:
+  - name: petcare
+    database: petcare
+    schema: main
+    tables:
+      - name: orders
+      - name: order_items
+      - name: users
+      - name: services
+      - name: payments
+      - name: appointments
+      - name: staff

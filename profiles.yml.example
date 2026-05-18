@@ -1,0 +1,6 @@
+petcare_transform:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: /path/to/your/petcare.db  # zmień na lokalną ścieżkę do petcare.db

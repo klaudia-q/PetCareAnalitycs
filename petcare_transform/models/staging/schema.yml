@@ -1,0 +1,111 @@
+version: 2
+
+models:
+  - name: stg_users
+    description: "Klienci kliniki - dane osobowe i kontaktowe"
+    columns:
+      - name: user_id
+        description: "Unikalny identyfikator klienta"
+        data_tests:
+          - unique
+          - not_null
+      - name: email
+        description: "Adres email klienta (małe litery)"
+        data_tests:
+          - not_null
+      - name: created_at
+        description: "Data rejestracji klienta"
+        data_tests:
+          - not_null
+
+  - name: stg_orders
+    description: "Zamówienia klientów - zawiera celowe anomalie cenowe (5%)"
+    columns:
+      - name: order_id
+        description: "Unikalny identyfikator zamówienia"
+        data_tests:
+          - unique
+          - not_null
+      - name: user_id
+        description: "Klucz obcy do stg_users"
+        data_tests:
+          - not_null
+      - name: status_en
+        description: "Status zamówienia w języku angielskim"
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['new', 'in_progress', 'completed', 'cancelled', 'unknown']
+
+  - name: stg_payments
+    description: "Płatności - zawiera celowe duplikaty transakcji (2%)"
+    columns:
+      - name: payment_id
+        description: "Unikalny identyfikator płatności"
+        data_tests:
+          - not_null
+      - name: order_id
+        description: "Klucz obcy do stg_orders"
+        data_tests:
+          - not_null
+      - name: status_en
+        description: "Status płatności w języku angielskim"
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['completed', 'cancelled', 'pending', 'refunded', 'unknown']
+
+  - name: stg_services
+    description: "Katalog usług kliniki weterynaryjnej"
+    columns:
+      - name: service_id
+        description: "Unikalny identyfikator usługi"
+        data_tests:
+          - unique
+          - not_null
+      - name: category_en
+        description: "Kategoria usługi w języku angielskim"
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['veterinarian', 'groomer', 'nutritionist', 'behaviorist', 'physiotherapist', 'unknown']
+
+  - name: stg_order_items
+    description: "Pozycje zamówień - powiązanie zamówień z usługami"
+    columns:
+      - name: order_item_id
+        description: "Unikalny identyfikator pozycji zamówienia"
+        data_tests:
+          - unique
+          - not_null
+      - name: order_id
+        description: "Klucz obcy do stg_orders"
+        data_tests:
+          - not_null
+      - name: service_id
+        description: "Klucz obcy do stg_services"
+        data_tests:
+          - not_null
+
+  - name: stg_staff
+    description: "Personel kliniki"
+    columns:
+      - name: staff_id
+        description: "Unikalny identyfikator pracownika"
+        data_tests:
+          - unique
+          - not_null
+      - name: role
+        description: "Rola pracownika"
+        data_tests:
+          - not_null
+
+  - name: stg_appointments
+    description: "Terminy wizyt - dostępność personelu"
+    columns:
+      - name: appointment_id
+        description: "Unikalny identyfikator terminu"
+        data_tests:
+          - unique
+          - not_null

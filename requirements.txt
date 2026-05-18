@@ -1,0 +1,5 @@
+faker==39.0.0
+pandas==2.2.3
+duckdb==1.5.1
+dbt-core==1.11.7
+dbt-duckdb==1.10.1

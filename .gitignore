@@ -1,0 +1,23 @@
+# Dane generowane lokalnie
+*.csv
+*.db
+
+# Dokumenty Word
+*.doc
+*.docx
+
+# Python
+venv/
+__pycache__/
+*.pyc
+
+# dbt
+petcare_transform/target/
+petcare_transform/dbt_packages/
+petcare_transform/logs/
+
+# IDE
+.vscode/
+
+# dbt profiles (zawiera lokalne ścieżki)
+profiles.yml
