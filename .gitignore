@@ -21,3 +21,10 @@ petcare_transform/logs/
 
 # dbt profiles (zawiera lokalne ścieżki)
 profiles.yml
+
+# logi
+logs/
+*.log
+
+# dbt dev database
+*.duckdb
